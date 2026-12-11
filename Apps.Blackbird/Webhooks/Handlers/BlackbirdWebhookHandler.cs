@@ -21,13 +21,17 @@ public abstract class BlackbirdWebhookHandler : BlackbirdAppInvocable, IWebhookE
     
     public Task SubscribeAsync(IEnumerable<AuthenticationCredentialsProvider> authenticationCredentialsProvider, Dictionary<string, string> values)
     {
+        var payload = new Dictionary<string, string>
+        {
+            ["eventType"] = EventType,
+            ["callbackUrl"] = values["payloadUrl"]
+        };
+
+        if (_nestId is not null)
+            payload["nestId"] = _nestId;
+
         var request = new BlackbirdAppRequest("/webhooks", Method.Post, authenticationCredentialsProvider)
-            .WithJsonBody(new
-            {
-                eventType = EventType,
-                callbackUrl = values["payloadUrl"],
-                nestId = _nestId
-            });
+            .WithJsonBody(payload);
 
         return Client.ExecuteWithErrorHandling(request);
     }
