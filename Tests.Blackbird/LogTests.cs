@@ -14,7 +14,7 @@ public class LogTests : TestBase
         var actions = new BirdActions(InvocationContext);
 
         // Act
-        var result = await actions.GetBirdLogs(new BirdRequest { BirdId = "148890", NestId = "682" });
+        var result = await actions.GetBirdLogs(new BirdRequest { BirdId = "148890", NestId = "1" });
 
         // Assert
         Console.WriteLine(result.Log);
@@ -29,7 +29,7 @@ public class LogTests : TestBase
         var actions = new FlightActions(InvocationContext);
 
         // Act
-        var result = await actions.GetFlightLogs(new FlightRequest { BirdId = "148890", NestId = "682", FlightId = "e18b5841-3f1a-42d9-b7bf-b47200e6d761" });
+        var result = await actions.GetFlightLogs(new FlightRequest { BirdId = "6556", NestId = "1", FlightId = "4ded8a90-e419-4926-9cce-b51901215ee1" });
 
         // Assert
         Console.WriteLine(result.Log);

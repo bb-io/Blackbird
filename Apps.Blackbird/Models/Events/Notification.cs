@@ -25,7 +25,7 @@ public class Notification
     public string EventType { get; set; }
 
     [Display("Seen")]
-    public bool? Seen { get; set; }
+    public bool? IsSeen { get; set; }
 
     [Display("Message")]
     public string Message { get; set; }

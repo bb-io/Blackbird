@@ -16,7 +16,7 @@ public class ConnectionValidator: IConnectionValidator
             var creds = authenticationCredentialsProviders.ToArray();
             var client = new BlackbirdAppClient(creds);
 
-            var request = new BlackbirdAppRequest("/users", Method.Get, creds);
+            var request = new BlackbirdAppRequest("/nests", Method.Get, creds);
             await client.ExecuteWithErrorHandling(request);
 
             return new()
