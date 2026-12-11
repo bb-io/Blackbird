@@ -10,6 +10,6 @@ public class NestEntity
     [Display("Nest name")]
     public string Name { get; set; }
 
-    [Display("Members")]
-    public IEnumerable<UserEntity> Members { get; set; }
+    [Display("Parent Nest ID")]
+    public string ParentId { get; set; }
 }

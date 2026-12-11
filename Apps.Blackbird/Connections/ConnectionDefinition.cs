@@ -10,20 +10,37 @@ public class ConnectionDefinition : IConnectionDefinition
     {
         new()
         {
-            Name = "Developer API key",
+            Name = "API Key",
+            AuthenticationType = ConnectionAuthenticationType.Undefined,
+            ConnectionProperties = new List<ConnectionProperty>
+            {
+                new(CredsNames.ApiToken) { DisplayName = "API Key", Sensitive = true }
+            }
+        },
+        new()
+        {
+            Name = "Legacy API Key",
             AuthenticationType = ConnectionAuthenticationType.Undefined,
             ConnectionProperties = new List<ConnectionProperty>
             {
                 new(CredsNames.Url) { DisplayName = "Instance", DataItems = [
-                    new ConnectionPropertyValue("https://eu-1.blackbird.io", "Europe (eu-1)"),
-                    new ConnectionPropertyValue("https://us-1.blackbird.io", "America (us-1)"),
-                    new ConnectionPropertyValue("https://us-2.blackbird.io", "America (us-2)")
+                    new ConnectionPropertyValue("https://eu-1.blackbird.io/api-rest", "Europe (eu-1)"),
+                    new ConnectionPropertyValue("https://us-1.blackbird.io/api-rest", "America (us-1)"),
+                    new ConnectionPropertyValue("https://us-2.blackbird.io/api-rest", "America (us-2)")
                     ] },
                 new(CredsNames.ApiToken) { DisplayName = "API token", Sensitive = true }
             }
         }
     };
 
-    public IEnumerable<AuthenticationCredentialsProvider> CreateAuthorizationCredentialsProviders(Dictionary<string, string> values) => 
-        values.Select(x => new AuthenticationCredentialsProvider(x.Key, x.Value)).ToList();
+    public IEnumerable<AuthenticationCredentialsProvider> CreateAuthorizationCredentialsProviders(Dictionary<string, string> values)
+    {
+        if (!values.ContainsKey(CredsNames.Url))
+        {
+            values[CredsNames.Url] = "https://api.blackbird.io/v1";
+            values[CredsNames.ApiToken] = "Bearer " + values[CredsNames.ApiToken];
+        }
+
+        return values.Select(x => new AuthenticationCredentialsProvider(x.Key, x.Value)).ToList();
+    }
 }

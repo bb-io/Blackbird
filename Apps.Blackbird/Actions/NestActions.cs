@@ -2,12 +2,10 @@ using Apps.Blackbird.Api;
 using Apps.Blackbird.Invocables;
 using Apps.Blackbird.Models.Entities;
 using Apps.Blackbird.Models.Request.Nests;
-using Apps.Blackbird.Models.Request.Users;
 using Apps.Blackbird.Models.Response.Nests;
 using Blackbird.Applications.Sdk.Common;
 using Blackbird.Applications.Sdk.Common.Actions;
 using Blackbird.Applications.Sdk.Common.Invocation;
-using Blackbird.Applications.Sdk.Utils.Extensions.Http;
 using RestSharp;
 
 namespace Apps.Blackbird.Actions;
@@ -36,23 +34,5 @@ public class NestActions : BlackbirdAppInvocable
     {
         var request = new BlackbirdAppRequest($"nests/{nest.NestId}", Method.Get, Creds);
         return Client.ExecuteWithErrorHandling<NestEntity>(request);
-    }
-
-    [Action("Update user in nest", Description = "Adds a user to a specific nest")]
-    public Task AddUserToNest([ActionParameter] NestRequest nest, [ActionParameter] UserRequest user)
-    {
-        var request = new BlackbirdAppRequest($"nests/{nest.NestId}/users", Method.Put, Creds)
-            .WithJsonBody(new
-            {
-                user.UserId
-            });
-        return Client.ExecuteWithErrorHandling(request);
-    }
-
-    [Action("Delete user from nest", Description = "Removes a user from a specific nest")]
-    public Task RemoveUserFromNest([ActionParameter] NestRequest nest, [ActionParameter] UserRequest user)
-    {
-        var request = new BlackbirdAppRequest($"nests/{nest.NestId}/users/{user.UserId}", Method.Delete, Creds);
-        return Client.ExecuteWithErrorHandling(request);
     }
 }
